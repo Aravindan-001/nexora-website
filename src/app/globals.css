@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* ─── Nexora Design Tokens ──────────────────────────────────────────── */
+:root {
+  /* Brand palette — DARK */
+  --nexora-navy:       #0A0F1E;
+  --nexora-navy-2:     #0D1528;
+  --nexora-navy-3:     #111827;
+  --nexora-lime:       #C8F135;
+  --nexora-lime-light: #D4F55A;
+  --nexora-white:      #FFFFFF;
+  --nexora-surface:    #0D1528;
+  --nexora-surface-2:  #111827;
+  --nexora-muted:      #A0AEC0;
+  --nexora-subtle:     #718096;
+  --nexora-border:     rgba(255,255,255,0.08);
+  --nexora-border-2:   rgba(255,255,255,0.12);
+
+  /* Section rhythm */
+  --nx-section-y: clamp(5rem, 9vw, 8rem);
+
+  /* Typography */
+  --nx-font-sans: var(--font-geist-sans);
+  --nx-font-mono: var(--font-geist-mono);
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: #0A0F1E;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: auto;
+  text-rendering: optimizeLegibility;
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  background-color: #0A0F1E;
+  color: var(--nexora-white);
+  font-family: var(--nx-font-sans), system-ui, sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ─── Typography ────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--nexora-white);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.08;
+}
+
+/* ─── Selection ─────────────────────────────────────────────────────── */
+::selection {
+  background: var(--nexora-lime);
+  color: var(--nexora-navy);
+}
+
+/* ─── Focus ─────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--nexora-lime);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #0A0F1E; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+
+/* ─── Cursor ────────────────────────────────────────────────────────── */
+.cursor-dot {
+  width: 6px; height: 6px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.cursor-ring {
+  width: 32px; height: 32px;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.38s cubic-bezier(0.23, 1, 0.32, 1),
+              width 0.25s ease, height 0.25s ease;
+}
+.cursor-ring.hovering {
+  width: 56px; height: 56px;
+  border-color: rgba(200,241,53,0.35);
+}
+
+/* ─── Layout utilities ──────────────────────────────────────────────── */
+.nx-section {
+  padding-top: var(--nx-section-y);
+  padding-bottom: var(--nx-section-y);
+}
+.nx-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 5vw, 5rem);
+  padding-right: clamp(1.25rem, 5vw, 5rem);
+}
+
+/* ─── Text utilities ────────────────────────────────────────────────── */
+.nx-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--nexora-muted);
+}
+.nx-eyebrow-lime {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--nexora-lime);
+}
+.nx-divider {
+  width: 100%; height: 1px;
+  background: var(--nexora-border);
+}
+
+/* ─── Reduced motion ────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────────────── */
+@keyframes float-up {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+@keyframes float-subtle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%       { transform: translateY(-5px) rotate(0.5deg); }
+}
+@keyframes shimmer-line {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.85); }
+}
+@keyframes data-flow {
+  from { stroke-dashoffset: 200; }
+  to   { stroke-dashoffset: 0; }
+}
