@@ -61,9 +61,9 @@ export default function AgenticAI() {
 
   useEffect(() => {
     if (!autoPlay) return;
-    const ids    = PIPELINE.map((p) => p.id);
-    const idx    = ids.indexOf(activeStep);
-    const timer  = setTimeout(() => {
+    const ids   = PIPELINE.map((p) => p.id);
+    const idx   = ids.indexOf(activeStep);
+    const timer = setTimeout(() => {
       setActiveStep(ids[(idx + 1) % ids.length]);
     }, 2200);
     return () => clearTimeout(timer);
@@ -76,7 +76,7 @@ export default function AgenticAI() {
       id="agentic-ai"
       aria-label="Agentic AI systems"
       className="nx-section"
-      style={{ background: "#0A0F1E" }}
+      style={{ background: "#F7F8FA" }}
     >
       <div className="nx-container">
         {/* Header */}
@@ -92,19 +92,14 @@ export default function AgenticAI() {
           </motion.span>
           <motion.h2
             variants={fadeUp}
-            style={{
-              fontSize: "clamp(1.9rem, 3.5vw, 3rem)",
-              color: "#FFFFFF",
-              fontWeight: 700,
-              letterSpacing: "-0.025em",
-            }}
+            style={{ fontSize: "clamp(1.9rem, 3.5vw, 3rem)", color: "#0A0F1E", fontWeight: 700, letterSpacing: "-0.025em" }}
           >
             AI that does more than answer.
           </motion.h2>
           <motion.p
             variants={fadeUp}
             className="text-base leading-relaxed"
-            style={{ color: "rgba(255,255,255,0.55)", maxWidth: "30rem" }}
+            style={{ color: "#6B7280", maxWidth: "30rem" }}
           >
             We build practical agentic systems — not chatbots. Systems that reason, call tools,
             integrate with real infrastructure, and complete multi-step tasks autonomously.
@@ -124,7 +119,7 @@ export default function AgenticAI() {
               {/* Vertical connector line */}
               <div
                 className="hidden lg:block absolute left-[23px] top-6 bottom-6 w-px"
-                style={{ background: "rgba(255,255,255,0.08)" }}
+                style={{ background: "rgba(10,15,30,0.1)" }}
                 aria-hidden="true"
               />
 
@@ -134,10 +129,8 @@ export default function AgenticAI() {
                   return (
                     <button
                       key={step.id}
-                      className="relative flex items-start gap-4 px-3 py-4 rounded-xl text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nexora-lime)]"
-                      style={{
-                        background: isActive ? "rgba(255,255,255,0.06)" : "transparent",
-                      }}
+                      className="relative flex items-start gap-4 px-3 py-4 rounded-xl text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8F135]"
+                      style={{ background: isActive ? "rgba(10,15,30,0.04)" : "transparent" }}
                       onClick={() => { setActiveStep(step.id); setAutoPlay(false); }}
                       aria-current={isActive ? "step" : undefined}
                     >
@@ -145,9 +138,9 @@ export default function AgenticAI() {
                       <div
                         className="relative shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 z-10"
                         style={{
-                          background: isActive ? "#C8F135" : "rgba(255,255,255,0.06)",
-                          color: isActive ? "#0A0F1E" : "rgba(255,255,255,0.35)",
-                          border: isActive ? "none" : "1px solid rgba(255,255,255,0.10)",
+                          background: isActive ? "#C8F135" : "rgba(10,15,30,0.06)",
+                          color: isActive ? "#0A0F1E" : "#9CA3AF",
+                          border: isActive ? "none" : "1px solid rgba(10,15,30,0.1)",
                         }}
                       >
                         {step.step}
@@ -157,7 +150,7 @@ export default function AgenticAI() {
                       <div className="flex-1 pt-2.5">
                         <p
                           className="text-sm font-semibold tracking-tight transition-colors duration-200"
-                          style={{ color: isActive ? "#fff" : "rgba(255,255,255,0.5)" }}
+                          style={{ color: isActive ? "#0A0F1E" : "#6B7280" }}
                         >
                           {step.title}
                         </p>
@@ -173,9 +166,9 @@ export default function AgenticAI() {
                                 key={tag}
                                 className="text-[9px] px-2 py-0.5 rounded-full font-medium"
                                 style={{
-                                  background: "rgba(200,241,53,0.12)",
-                                  color: "#D4F55A",
-                                  border: "1px solid rgba(200,241,53,0.2)",
+                                  background: "rgba(200,241,53,0.2)",
+                                  color: "#4d7800",
+                                  border: "1px solid rgba(200,241,53,0.4)",
                                 }}
                               >
                                 {tag}
@@ -185,11 +178,10 @@ export default function AgenticAI() {
                         )}
                       </div>
 
-                      {/* Arrow */}
                       {i < PIPELINE.length - 1 && (
                         <div
                           className="hidden lg:block absolute left-[39px] -bottom-2 text-[10px]"
-                          style={{ color: "rgba(255,255,255,0.15)" }}
+                          style={{ color: "rgba(10,15,30,0.2)" }}
                           aria-hidden="true"
                         >
                           ↓
@@ -219,29 +211,24 @@ export default function AgenticAI() {
                 transition={{ duration: 0.28 }}
                 className="rounded-2xl p-6 flex flex-col gap-5"
                 style={{
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  background: "#FFFFFF",
+                  border: "1px solid rgba(10,15,30,0.09)",
+                  boxShadow: "0 2px 16px rgba(10,15,30,0.06)",
                 }}
                 role="region"
                 aria-live="polite"
                 aria-label={`${active.title} details`}
               >
                 <div>
-                  <span
-                    className="text-xs font-bold tracking-widest uppercase"
-                    style={{ color: "#C8F135" }}
-                  >
+                  <span className="text-xs font-bold tracking-widest uppercase" style={{ color: "#7aab00" }}>
                     Step {active.step}
                   </span>
-                  <h3
-                    className="text-2xl font-bold tracking-tight mt-1"
-                    style={{ color: "#fff" }}
-                  >
+                  <h3 className="text-2xl font-bold tracking-tight mt-1" style={{ color: "#0A0F1E" }}>
                     {active.title}
                   </h3>
                 </div>
-                <div style={{ height: 1, background: "rgba(255,255,255,0.08)" }} />
-                <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.60)" }}>
+                <div style={{ height: 1, background: "rgba(10,15,30,0.08)" }} />
+                <p className="text-sm leading-relaxed" style={{ color: "#6B7280" }}>
                   {active.description}
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -250,9 +237,9 @@ export default function AgenticAI() {
                       key={tag}
                       className="text-[11px] px-3 py-1 rounded-full font-medium"
                       style={{
-                        background: "rgba(200,241,53,0.10)",
-                        color: "#D4F55A",
-                        border: "1px solid rgba(200,241,53,0.18)",
+                        background: "rgba(200,241,53,0.18)",
+                        color: "#4d7800",
+                        border: "1px solid rgba(200,241,53,0.4)",
                       }}
                     >
                       {tag}
@@ -272,14 +259,8 @@ export default function AgenticAI() {
                 "LangGraph orchestration",
               ].map((point) => (
                 <div key={point} className="flex items-center gap-3">
-                  <div
-                    className="w-1.5 h-1.5 rounded-full shrink-0"
-                    style={{ background: "#C8F135" }}
-                    aria-hidden="true"
-                  />
-                  <span className="text-sm" style={{ color: "rgba(255,255,255,0.50)" }}>
-                    {point}
-                  </span>
+                  <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "#C8F135" }} aria-hidden="true" />
+                  <span className="text-sm" style={{ color: "#6B7280" }}>{point}</span>
                 </div>
               ))}
             </div>

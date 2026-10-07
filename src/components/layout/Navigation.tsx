@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { NAV_ITEMS } from "@/lib/constants";
-import MagneticButton from "@/components/ui/MagneticButton";
+import { NAV_ITEMS, WA_PROJECT_URL } from "@/lib/constants";
 
 export default function Navigation() {
   const [scrolled, setScrolled]     = useState(false);
@@ -12,56 +11,46 @@ export default function Navigation() {
   const [activeHash, setActiveHash] = useState("");
   const navRef = useRef<HTMLElement>(null);
 
-  // Scroll detection
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Active section tracking
   useEffect(() => {
     const ids = NAV_ITEMS.map((n) => n.href.replace("#", ""));
     const observers: IntersectionObserver[] = [];
-
     ids.forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
       const obs = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) setActiveHash(`#${id}`);
-        },
+        ([entry]) => { if (entry.isIntersecting) setActiveHash(`#${id}`); },
         { rootMargin: "-40% 0px -55% 0px" }
       );
       obs.observe(el);
       observers.push(obs);
     });
-
     return () => observers.forEach((o) => o.disconnect());
   }, []);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
 
-  const handleNavClick = useCallback(
-    (href: string) => {
-      setMenuOpen(false);
-      const id = href.replace("#", "");
-      const el = document.getElementById(id);
-      if (el) {
-        const lenis = (window as typeof window & { lenis?: { scrollTo: (el: Element, opts: object) => void } }).lenis;
-        if (lenis) {
-          lenis.scrollTo(el, { offset: -80, duration: 1.4 });
-        } else {
-          el.scrollIntoView({ behavior: "smooth" });
-        }
+  const handleNavClick = useCallback((href: string) => {
+    setMenuOpen(false);
+    const id = href.replace("#", "");
+    const el = document.getElementById(id);
+    if (el) {
+      const lenis = (window as typeof window & { lenis?: { scrollTo: (el: Element, opts: object) => void } }).lenis;
+      if (lenis) {
+        lenis.scrollTo(el, { offset: -80, duration: 1.4 });
+      } else {
+        el.scrollIntoView({ behavior: "smooth" });
       }
-    },
-    []
-  );
+    }
+  }, []);
 
   return (
     <>
@@ -70,25 +59,21 @@ export default function Navigation() {
         role="banner"
         className="fixed top-0 left-0 right-0 z-50"
         initial={{ y: -8, opacity: 0 }}
-        animate={{ y: 0,  opacity: 1 }}
+        animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
       >
-        {/* Glass bar */}
+        {/* Nav bar */}
         <div
           className="mx-4 mt-4 rounded-2xl transition-all duration-500"
           style={{
-            backgroundColor: scrolled
-              ? "rgba(10,15,30,0.92)"
-              : "transparent",
-            backdropFilter: scrolled ? "blur(16px) saturate(160%)" : "none",
-            WebkitBackdropFilter: scrolled
-              ? "blur(16px) saturate(160%)"
-              : "none",
+            backgroundColor: scrolled ? "rgba(255,255,255,0.96)" : "transparent",
+            backdropFilter: scrolled ? "blur(20px) saturate(180%)" : "none",
+            WebkitBackdropFilter: scrolled ? "blur(20px) saturate(180%)" : "none",
             boxShadow: scrolled
-              ? "0 1px 0 0 rgba(255,255,255,0.04), 0 4px 24px -8px rgba(0,0,0,0.4)"
+              ? "0 1px 0 0 rgba(10,15,30,0.06), 0 4px 24px -8px rgba(10,15,30,0.12)"
               : "none",
             border: scrolled
-              ? "1px solid rgba(255,255,255,0.08)"
+              ? "1px solid rgba(10,15,30,0.08)"
               : "1px solid transparent",
           }}
         >
@@ -106,53 +91,52 @@ export default function Navigation() {
               <Image
                 src="/brand/nexora-logo.svg"
                 alt="Nexora Labs"
-                width={140}
-                height={44}
+                width={0}
+                height={0}
                 priority
-                style={{ height: "44px", width: "auto" }}
+                className="h-[44px] w-auto"
               />
             </a>
 
             {/* Desktop nav links */}
             <ul className="hidden md:flex items-center gap-1" role="list">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.href}>
-                  <button
-                    onClick={() => handleNavClick(item.href)}
-                    className={`
-                      relative px-4 py-2 text-sm rounded-lg transition-colors duration-200
-                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nexora-lime)]
-                      ${activeHash === item.href
-                        ? "text-white font-medium"
-                        : "hover:text-white"
-                      }
-                    `}
-                    style={{
-                      color: activeHash === item.href ? "#ffffff" : "rgba(255,255,255,0.6)",
-                    }}
-                    aria-current={activeHash === item.href ? "page" : undefined}
-                  >
-                    {item.label}
-                    {activeHash === item.href && (
-                      <motion.span
-                        layoutId="nav-active-dot"
-                        className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full"
-                        style={{ backgroundColor: "var(--nexora-lime)" }}
-                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                      />
-                    )}
-                  </button>
-                </li>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeHash === item.href;
+                return (
+                  <li key={item.href}>
+                    <button
+                      onClick={() => handleNavClick(item.href)}
+                      className="relative px-4 py-2 text-sm rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nexora-lime)]"
+                      style={{
+                        color: isActive ? "#0A0F1E" : "#6B7280",
+                        fontWeight: isActive ? 600 : 400,
+                      }}
+                      aria-current={isActive ? "page" : undefined}
+                    >
+                      {item.label}
+                      {isActive && (
+                        <motion.span
+                          layoutId="nav-active-dot"
+                          className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full"
+                          style={{ backgroundColor: "#C8F135" }}
+                          transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                        />
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
 
             {/* Desktop CTA */}
             <div className="hidden md:flex items-center gap-3">
               <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nexora-lime)]"
-                style={{ background: "var(--nexora-lime)", color: "var(--nexora-navy)" }}
-                aria-label="Start a project with Nexora"
+                href={WA_PROJECT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nexora-lime)]"
+                style={{ background: "#C8F135", color: "#0A0F1E" }}
+                aria-label="Start a project with Nexora on WhatsApp"
               >
                 Start a project ↗
               </a>
@@ -168,13 +152,13 @@ export default function Navigation() {
             >
               <motion.span
                 className="block w-5 h-px origin-center"
-                style={{ backgroundColor: "#ffffff" }}
+                style={{ backgroundColor: "#0A0F1E" }}
                 animate={menuOpen ? { rotate: 45, y: 3 } : { rotate: 0, y: 0 }}
                 transition={{ duration: 0.25 }}
               />
               <motion.span
                 className="block w-5 h-px origin-center"
-                style={{ backgroundColor: "#ffffff" }}
+                style={{ backgroundColor: "#0A0F1E" }}
                 animate={menuOpen ? { rotate: -45, y: -3 } : { rotate: 0, y: 0 }}
                 transition={{ duration: 0.25 }}
               />
@@ -183,7 +167,7 @@ export default function Navigation() {
         </div>
       </motion.header>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu Overlay — dark for contrast */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -198,22 +182,15 @@ export default function Navigation() {
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* Top bar spacer */}
             <div className="h-20" />
-
             <div className="flex-1 flex flex-col justify-between nx-container py-12">
-              {/* Nav links */}
               <ul className="flex flex-col gap-0" role="list">
                 {NAV_ITEMS.map((item, i) => (
                   <motion.li
                     key={item.href}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      duration: 0.4,
-                      ease: [0.22, 1, 0.36, 1],
-                      delay: 0.06 * i,
-                    }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: 0.06 * i }}
                   >
                     <button
                       className="w-full text-left py-5 flex items-center justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nexora-lime)]"
@@ -234,7 +211,6 @@ export default function Navigation() {
                 ))}
               </ul>
 
-              {/* Bottom CTA */}
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -242,11 +218,13 @@ export default function Navigation() {
                 className="flex flex-col gap-3 pt-8"
               >
                 <a
-                  href="#contact"
+                  href={WA_PROJECT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 py-4 rounded-full text-base font-bold tracking-wide transition-all duration-200 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nexora-lime)]"
-                  style={{ background: "var(--nexora-lime)", color: "var(--nexora-navy)" }}
-                  onClick={() => handleNavClick("#contact")}
-                  aria-label="Start a project with Nexora"
+                  style={{ background: "#C8F135", color: "#0A0F1E" }}
+                  onClick={() => setMenuOpen(false)}
+                  aria-label="Start a project with Nexora on WhatsApp"
                 >
                   Start a project ↗
                 </a>

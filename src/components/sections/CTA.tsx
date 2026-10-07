@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { staggerContainer, fadeUp, defaultViewport } from "@/lib/motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { WA_PROJECT_URL, WA_COLLAB_URL } from "@/lib/constants";
 
 export default function CTA() {
   const ref     = useRef<HTMLElement>(null);
@@ -13,18 +14,20 @@ export default function CTA() {
   const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1.02]);
 
   return (
+    /* Outer section — white background to give visual separation */
     <section
       ref={ref}
       id="contact"
       aria-label="Start a project"
-      className="nx-section overflow-hidden"
-      style={{ background: "#0A0F1E" }}
+      className="nx-section overflow-hidden relative"
+      style={{ background: "#F7F8FA" }}
     >
       <div className="nx-container">
+        {/* Dark navy inner block — intentional contrast on the light site */}
         <motion.div
           className="relative rounded-3xl overflow-hidden flex flex-col items-center text-center px-8 py-24 md:px-20 md:py-32"
           style={{
-            background: "#0D1528",
+            background: "#0A0F1E",
             scale: reduced ? 1 : scale,
           }}
         >
@@ -33,7 +36,7 @@ export default function CTA() {
             aria-hidden="true"
             className="absolute inset-0 pointer-events-none"
             style={{
-              backgroundImage: "radial-gradient(circle, rgba(200,241,53,0.03) 1px, transparent 1px)",
+              backgroundImage: "radial-gradient(circle, rgba(200,241,53,0.04) 1px, transparent 1px)",
               backgroundSize: "24px 24px",
             }}
           />
@@ -45,21 +48,13 @@ export default function CTA() {
             style={{
               width: "35%",
               height: "45%",
-              background: "radial-gradient(ellipse at top right, rgba(200,241,53,0.12) 0%, transparent 65%)",
+              background: "radial-gradient(ellipse at top right, rgba(200,241,53,0.14) 0%, transparent 65%)",
             }}
           />
 
-          {/* Small lime dot decorations */}
-          <div
-            aria-hidden="true"
-            className="absolute top-8 right-10 w-1.5 h-1.5 rounded-full"
-            style={{ background: "#C8F135", opacity: 0.5 }}
-          />
-          <div
-            aria-hidden="true"
-            className="absolute bottom-10 left-8 w-2 h-2 rounded-full"
-            style={{ background: "#C8F135", opacity: 0.3 }}
-          />
+          {/* Lime dot decorations */}
+          <div aria-hidden="true" className="absolute top-8 right-10 w-1.5 h-1.5 rounded-full" style={{ background: "#C8F135", opacity: 0.5 }} />
+          <div aria-hidden="true" className="absolute bottom-10 left-8 w-2 h-2 rounded-full"   style={{ background: "#C8F135", opacity: 0.3 }} />
 
           {/* Content */}
           <motion.div
@@ -82,7 +77,7 @@ export default function CTA() {
               className="font-bold tracking-tight"
               style={{
                 fontSize: "clamp(2.2rem, 5.5vw, 4.5rem)",
-                color: "#fff",
+                color: "#FFFFFF",
                 letterSpacing: "-0.03em",
                 lineHeight: 1.06,
               }}
@@ -105,22 +100,26 @@ export default function CTA() {
             >
               {/* Primary — lime */}
               <a
-                href="mailto:hello@nexoralabs.in"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-base font-bold tracking-wide transition-all duration-200 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--nexora-lime)] focus-visible:ring-offset-[#0D1528]"
+                href={WA_PROJECT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-base font-bold tracking-wide transition-all duration-200 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#C8F135] focus-visible:ring-offset-[#0A0F1E]"
                 style={{ background: "#C8F135", color: "#0A0F1E" }}
-                aria-label="Start a project with Nexora Labs"
+                aria-label="Start a project with Nexora Labs on WhatsApp"
               >
                 Start a Project →
               </a>
 
-              {/* Secondary */}
+              {/* Secondary — collab */}
               <a
-                href="tel:7339559072"
-                className="inline-flex items-center gap-2 px-6 py-4 rounded-full text-base font-medium transition-all duration-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                style={{ color: "rgba(255,255,255,0.55)" }}
-                aria-label="Call Nexora Labs"
+                href={WA_COLLAB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-base font-semibold tracking-wide border transition-all duration-200 hover:bg-white/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8F135]"
+                style={{ borderColor: "rgba(255,255,255,0.2)", color: "rgba(255,255,255,0.75)" }}
+                aria-label="Partner with Nexora Labs on WhatsApp"
               >
-                Talk to us
+                Partner with Nexora →
               </a>
             </motion.div>
           </motion.div>

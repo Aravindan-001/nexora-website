@@ -13,7 +13,7 @@ export default function Capabilities() {
       id="capabilities"
       aria-label="Nexora capabilities"
       className="nx-section"
-      style={{ background: "#0A0F1E" }}
+      style={{ background: "#F7F8FA" }}
     >
       <div className="nx-container">
         {/* Header */}
@@ -30,7 +30,7 @@ export default function Capabilities() {
             </motion.span>
             <motion.h2
               variants={fadeUp}
-              style={{ fontSize: "clamp(1.9rem, 3.5vw, 3rem)", color: "#ffffff", fontWeight: 700 }}
+              style={{ fontSize: "clamp(1.9rem, 3.5vw, 3rem)", color: "#0A0F1E", fontWeight: 700 }}
             >
               From idea to production.
             </motion.h2>
@@ -38,7 +38,7 @@ export default function Capabilities() {
           <motion.p
             variants={fadeUp}
             className="text-sm leading-relaxed max-w-xs"
-            style={{ color: "var(--nexora-muted)" }}
+            style={{ color: "#6B7280" }}
           >
             Six engineering layers that cover every dimension of a modern digital product.
           </motion.p>
@@ -52,7 +52,7 @@ export default function Capabilities() {
           whileInView="visible"
           viewport={defaultViewport}
           style={{
-            background: "rgba(255,255,255,0.06)",
+            background: "rgba(10,15,30,0.07)",
             borderRadius: "16px",
             overflow: "hidden",
           }}
@@ -65,8 +65,8 @@ export default function Capabilities() {
                 variants={fadeUp}
                 className="group relative flex flex-col gap-4 p-7 transition-colors duration-300 cursor-default"
                 style={{
-                  background: isHovered ? "#111827" : "#0D1528",
-                  border: isHovered ? "1px solid rgba(200,241,53,0.35)" : "1px solid transparent",
+                  background: isHovered ? "#FFFFFF" : "#FAFAFA",
+                  border: isHovered ? "1px solid rgba(200,241,53,0.5)" : "1px solid transparent",
                 }}
                 onMouseEnter={() => setHovered(cap.id)}
                 onMouseLeave={() => setHovered(null)}
@@ -74,21 +74,21 @@ export default function Capabilities() {
                 {/* Number */}
                 <span
                   className="text-xs font-bold tracking-widest transition-colors duration-300"
-                  style={{ color: isHovered ? "#C8F135" : "rgba(255,255,255,0.2)" }}
+                  style={{ color: isHovered ? "#7aab00" : "rgba(10,15,30,0.22)" }}
                 >
                   {cap.index}
                 </span>
 
                 {/* Title */}
                 <h3
-                  className="text-xl font-semibold tracking-tight transition-colors duration-200"
-                  style={{ color: "#ffffff" }}
+                  className="text-xl font-semibold tracking-tight"
+                  style={{ color: "#0A0F1E" }}
                 >
                   {cap.label}
                 </h3>
 
                 {/* Description */}
-                <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.55)" }}>
+                <p className="text-sm leading-relaxed" style={{ color: "#6B7280" }}>
                   {cap.details}
                 </p>
 
@@ -99,9 +99,9 @@ export default function Capabilities() {
                       key={t}
                       className="text-[10px] font-medium px-2 py-0.5 rounded-full transition-colors duration-200"
                       style={{
-                        background: isHovered ? "rgba(200,241,53,0.08)" : "rgba(255,255,255,0.06)",
-                        color: isHovered ? "#C8F135" : "rgba(255,255,255,0.5)",
-                        border: isHovered ? "1px solid rgba(200,241,53,0.2)" : "1px solid rgba(255,255,255,0.08)",
+                        background: isHovered ? "rgba(200,241,53,0.15)" : "rgba(10,15,30,0.06)",
+                        color: isHovered ? "#4d7800" : "#6B7280",
+                        border: isHovered ? "1px solid rgba(200,241,53,0.4)" : "1px solid rgba(10,15,30,0.08)",
                       }}
                     >
                       {t}
@@ -112,10 +112,7 @@ export default function Capabilities() {
                 {/* Hover lime bar — bottom edge */}
                 <div
                   className="absolute bottom-0 left-0 right-0 h-0.5 transition-opacity duration-300"
-                  style={{
-                    background: "#C8F135",
-                    opacity: isHovered ? 1 : 0,
-                  }}
+                  style={{ background: "#C8F135", opacity: isHovered ? 1 : 0 }}
                 />
               </motion.div>
             );

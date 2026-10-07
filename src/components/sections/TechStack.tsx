@@ -7,7 +7,6 @@ import { TECH_GROUPS } from "@/lib/constants";
 
 export default function TechStack() {
   const [active, setActive] = useState<string>("Frontend");
-
   const activeGroup = TECH_GROUPS.find((g) => g.label === active) ?? TECH_GROUPS[0];
 
   return (
@@ -15,7 +14,7 @@ export default function TechStack() {
       id="tech"
       aria-label="Technology stack"
       className="nx-section"
-      style={{ background: "#0D1528" }}
+      style={{ background: "#F7F8FA" }}
     >
       <div className="nx-container">
         {/* Header */}
@@ -32,7 +31,7 @@ export default function TechStack() {
             </motion.span>
             <motion.h2
               variants={fadeUp}
-              style={{ fontSize: "clamp(1.9rem, 3.5vw, 3rem)", color: "#ffffff", fontWeight: 700 }}
+              style={{ fontSize: "clamp(1.9rem, 3.5vw, 3rem)", color: "#0A0F1E", fontWeight: 700 }}
             >
               Tools chosen<br />for the job.
             </motion.h2>
@@ -40,7 +39,7 @@ export default function TechStack() {
           <motion.p
             variants={fadeUp}
             className="text-sm leading-relaxed max-w-xs"
-            style={{ color: "var(--nexora-muted)" }}
+            style={{ color: "#6B7280" }}
           >
             We use proven, modern tooling — justified by the problem,
             not by trends.
@@ -67,12 +66,13 @@ export default function TechStack() {
                   aria-selected={isActive}
                   aria-controls={`tech-panel-${g.label}`}
                   onClick={() => setActive(g.label)}
-                  className="px-5 py-2.5 rounded-full text-sm font-semibold tracking-wide transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nexora-lime)]"
+                  className="px-5 py-2.5 rounded-full text-sm font-semibold tracking-wide transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8F135]"
                   style={{
-                    background: isActive ? "#C8F135" : "rgba(255,255,255,0.06)",
-                    color: isActive ? "#0A0F1E" : "rgba(255,255,255,0.5)",
-                    border: isActive ? "none" : "1px solid rgba(255,255,255,0.1)",
+                    background: isActive ? "#C8F135" : "#FFFFFF",
+                    color: isActive ? "#0A0F1E" : "#6B7280",
+                    border: isActive ? "none" : "1px solid rgba(10,15,30,0.1)",
                     fontWeight: isActive ? 700 : 600,
+                    boxShadow: isActive ? "none" : "0 1px 3px rgba(10,15,30,0.06)",
                   }}
                 >
                   {g.label}
@@ -100,9 +100,10 @@ export default function TechStack() {
                 transition={{ duration: 0.25, delay: i * 0.045 }}
                 className="px-5 py-3 rounded-xl text-sm font-semibold tracking-wide transition-all duration-200 cursor-default"
                 style={{
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  color: "rgba(255,255,255,0.8)",
+                  background: "#FFFFFF",
+                  border: "1px solid rgba(10,15,30,0.09)",
+                  color: "#374151",
+                  boxShadow: "0 1px 3px rgba(10,15,30,0.05)",
                 }}
               >
                 {item}
@@ -118,12 +119,8 @@ export default function TechStack() {
             viewport={defaultViewport}
             transition={{ duration: 0.4, delay: 0.15 }}
           >
-            <div
-              className="w-1.5 h-1.5 rounded-full"
-              style={{ background: "#C8F135" }}
-              aria-hidden="true"
-            />
-            <p className="text-sm" style={{ color: "rgba(255,255,255,0.4)" }}>
+            <div className="w-1.5 h-1.5 rounded-full" style={{ background: "#C8F135" }} aria-hidden="true" />
+            <p className="text-sm" style={{ color: "#9CA3AF" }}>
               Always production-ready — chosen for reliability, not for trends.
             </p>
           </motion.div>

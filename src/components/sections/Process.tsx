@@ -14,15 +14,15 @@ export default function Process() {
     target: sectionRef,
     offset: ["start end", "end start"],
   });
-  const lineScaleX = useTransform(scrollYProgress, [0.05, 0.90], ["0%", "100%"]);
+  const lineScaleX = useTransform(scrollYProgress, [0.05, 0.90], [0, 1]);
 
   return (
     <section
       ref={sectionRef}
       id="process"
       aria-label="How Nexora builds"
-      className="nx-section"
-      style={{ background: "#0A0F1E" }}
+      className="nx-section relative"
+      style={{ background: "#FFFFFF" }}
     >
       <div className="nx-container">
         {/* Header */}
@@ -38,14 +38,14 @@ export default function Process() {
           </motion.span>
           <motion.h2
             variants={fadeUp}
-            style={{ fontSize: "clamp(1.9rem, 3.5vw, 3rem)", color: "#ffffff", fontWeight: 700 }}
+            style={{ fontSize: "clamp(1.9rem, 3.5vw, 3rem)", color: "#0A0F1E", fontWeight: 700 }}
           >
             An engineering pipeline,<br />not a black box.
           </motion.h2>
           <motion.p
             variants={fadeUp}
             className="text-base leading-relaxed"
-            style={{ color: "rgba(255,255,255,0.55)", maxWidth: "28rem" }}
+            style={{ color: "#6B7280", maxWidth: "28rem" }}
           >
             Every product we ship follows a deliberate sequence. Each stage feeds the next.
           </motion.p>
@@ -53,20 +53,18 @@ export default function Process() {
 
         {/* Desktop: horizontal timeline */}
         <div className="hidden lg:block">
-          {/* Progress track */}
           <div className="relative mb-12">
+            {/* Track */}
             <div
               className="absolute top-5 left-0 right-0 h-px"
-              style={{ background: "rgba(255,255,255,0.08)" }}
+              style={{ background: "rgba(10,15,30,0.1)" }}
               aria-hidden="true"
             />
+            {/* Animated lime fill */}
             {!reduced && (
               <motion.div
                 className="absolute top-5 left-0 h-px origin-left"
-                style={{
-                  background: "#C8F135",
-                  width: lineScaleX,
-                }}
+                style={{ background: "#C8F135", width: "100%", scaleX: lineScaleX }}
                 aria-hidden="true"
               />
             )}
@@ -86,9 +84,10 @@ export default function Process() {
                   <div
                     className="w-10 h-10 rounded-full flex items-center justify-center text-[11px] font-bold z-10 relative"
                     style={{
-                      background: "#0D1528",
-                      border: "2px solid rgba(255,255,255,0.1)",
-                      color: "#ffffff",
+                      background: "#FFFFFF",
+                      border: "2px solid rgba(10,15,30,0.12)",
+                      color: "#0A0F1E",
+                      boxShadow: "0 1px 4px rgba(10,15,30,0.06)",
                     }}
                   >
                     {step.index}
@@ -110,10 +109,10 @@ export default function Process() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.09 + 0.15 }}
               >
-                <h3 className="text-base font-bold" style={{ color: "#ffffff" }}>
+                <h3 className="text-base font-bold" style={{ color: "#0A0F1E" }}>
                   {step.title}
                 </h3>
-                <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.55)" }}>
+                <p className="text-xs leading-relaxed" style={{ color: "#6B7280" }}>
                   {step.description}
                 </p>
               </motion.div>
@@ -125,7 +124,7 @@ export default function Process() {
         <div className="lg:hidden relative">
           <div
             className="absolute left-5 top-0 bottom-0 w-px"
-            style={{ background: "rgba(255,255,255,0.08)" }}
+            style={{ background: "rgba(10,15,30,0.1)" }}
             aria-hidden="true"
           />
           <div className="flex flex-col gap-0">
@@ -138,24 +137,22 @@ export default function Process() {
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
               >
-                {/* Dot */}
                 <div
                   className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-[11px] font-bold z-10"
                   style={{
-                    background: "#0D1528",
-                    border: "2px solid rgba(255,255,255,0.1)",
-                    color: "#ffffff",
+                    background: "#FFFFFF",
+                    border: "2px solid rgba(10,15,30,0.12)",
+                    color: "#0A0F1E",
+                    boxShadow: "0 1px 4px rgba(10,15,30,0.06)",
                   }}
                 >
                   {step.index}
                 </div>
-
-                {/* Content */}
                 <div className="flex flex-col gap-1.5 pt-2">
-                  <h3 className="text-base font-bold" style={{ color: "#ffffff" }}>
+                  <h3 className="text-base font-bold" style={{ color: "#0A0F1E" }}>
                     {step.title}
                   </h3>
-                  <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.55)" }}>
+                  <p className="text-sm leading-relaxed" style={{ color: "#6B7280" }}>
                     {step.description}
                   </p>
                 </div>

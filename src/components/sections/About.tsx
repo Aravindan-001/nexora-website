@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { staggerContainer, fadeUp, defaultViewport } from "@/lib/motion";
+import { WA_PROJECT_URL } from "@/lib/constants";
 
 const PRINCIPLES = [
   { num: "01", title: "Engineering-led", body: "We think in systems. Every architecture decision is deliberate and documented before we write code." },
@@ -13,9 +14,9 @@ const PRINCIPLES = [
 ];
 
 const STAT_CHIPS = [
-  { value: "50+",  label: "Projects" },
-  { value: "100%", label: "Production-ready" },
-  { value: "📍",   label: "Dindigul, TN" },
+  { value: "Full-stack",   label: "Web · Mobile · SaaS" },
+  { value: "AI-native",    label: "Agentic systems"      },
+  { value: "Student-led",  label: "Studio"               },
 ];
 
 export default function About() {
@@ -24,7 +25,7 @@ export default function About() {
       id="about"
       aria-label="About Nexora Labs"
       className="nx-section"
-      style={{ background: "#0A0F1E" }}
+      style={{ background: "#FFFFFF" }}
     >
       <div className="nx-container">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-16 lg:gap-24">
@@ -43,26 +44,26 @@ export default function About() {
 
             <motion.h2
               variants={fadeUp}
-              style={{ fontSize: "clamp(1.9rem, 3.5vw, 3rem)", color: "#ffffff", fontWeight: 700 }}
+              style={{ fontSize: "clamp(1.9rem, 3.5vw, 3rem)", color: "#0A0F1E", fontWeight: 700 }}
             >
               Engineering-led.<br />Product-minded.
             </motion.h2>
 
-            {/* Stat chips */}
+            {/* Descriptor chips */}
             <motion.div variants={fadeUp} className="flex flex-wrap gap-3">
               {STAT_CHIPS.map((chip) => (
                 <div
                   key={chip.label}
                   className="flex items-center gap-2 px-4 py-2 rounded-full"
                   style={{
-                    background: "#0D1528",
-                    border: "1px solid rgba(255,255,255,0.1)",
+                    background: "#F7F8FA",
+                    border: "1px solid rgba(10,15,30,0.1)",
                   }}
                 >
-                  <span className="text-sm font-bold" style={{ color: "#C8F135" }}>
+                  <span className="text-sm font-bold" style={{ color: "#7aab00" }}>
                     {chip.value}
                   </span>
-                  <span className="text-sm" style={{ color: "#ffffff" }}>
+                  <span className="text-sm" style={{ color: "#6B7280" }}>
                     {chip.label}
                   </span>
                 </div>
@@ -70,29 +71,29 @@ export default function About() {
             </motion.div>
 
             <motion.div variants={fadeUp} className="flex flex-col gap-5">
-              <p className="text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.55)" }}>
+              <p className="text-base leading-relaxed" style={{ color: "#6B7280" }}>
                 Nexora Labs is a student-led product engineering studio based in Dindigul, Tamil Nadu.
                 We build real products — web applications, mobile apps, SaaS platforms, agentic AI systems,
                 and cloud infrastructure.
               </p>
-              <p className="text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.55)" }}>
+              <p className="text-base leading-relaxed" style={{ color: "#6B7280" }}>
                 Being student-led isn&apos;t a limitation — it&apos;s our position. We operate without
                 agency overhead, move with startup speed, and take engineering quality as seriously
                 as any senior team.
               </p>
-              <p className="text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.55)" }}>
+              <p className="text-base leading-relaxed" style={{ color: "#6B7280" }}>
                 We build systems that work in production, not just in demos.
               </p>
             </motion.div>
 
             {/* Location */}
-            <motion.div variants={fadeUp} className="flex items-center gap-3">
+            <motion.div variants={fadeUp}>
               <div
                 className="px-4 py-2 rounded-full inline-flex items-center gap-2"
-                style={{ background: "#0D1528", border: "1px solid rgba(255,255,255,0.1)" }}
+                style={{ background: "#F7F8FA", border: "1px solid rgba(10,15,30,0.1)" }}
               >
                 <span aria-hidden="true" className="text-xs">📍</span>
-                <span className="text-sm font-medium" style={{ color: "#ffffff" }}>
+                <span className="text-sm font-medium" style={{ color: "#374151" }}>
                   Dindigul, Tamil Nadu, India
                 </span>
               </div>
@@ -100,13 +101,16 @@ export default function About() {
 
             {/* Contact */}
             <motion.div variants={fadeUp}>
-              <p className="text-xs mb-2 nx-eyebrow" style={{ color: "rgba(255,255,255,0.3)" }}>Contact</p>
+              <p className="text-xs mb-2 nx-eyebrow">Get in touch</p>
               <a
-                href="tel:7339559072"
-                className="text-base font-semibold transition-colors duration-200 hover:text-[var(--nexora-lime)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nexora-lime)]"
-                style={{ color: "#ffffff" }}
+                href={WA_PROJECT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-base font-semibold transition-colors duration-200 hover:text-[#7aab00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8F135]"
+                style={{ color: "#0A0F1E" }}
+                aria-label="Message Nexora Labs on WhatsApp"
               >
-                +91 73395 59072
+                Message us on WhatsApp ↗
               </a>
             </motion.div>
           </motion.div>
@@ -125,23 +129,25 @@ export default function About() {
                 variants={fadeUp}
                 className="flex flex-col gap-2 p-5 rounded-xl transition-all duration-200"
                 style={{
-                  background: "#0D1528",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  background: "#F7F8FA",
+                  border: "1px solid rgba(10,15,30,0.08)",
                 }}
                 onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(200,241,53,0.25)";
+                  (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(200,241,53,0.5)";
+                  (e.currentTarget as HTMLDivElement).style.background   = "#FFFFFF";
                 }}
                 onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(255,255,255,0.08)";
+                  (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(10,15,30,0.08)";
+                  (e.currentTarget as HTMLDivElement).style.background   = "#F7F8FA";
                 }}
               >
-                <span className="text-xs font-bold" style={{ color: "#C8F135" }}>
+                <span className="text-xs font-bold" style={{ color: "#7aab00" }}>
                   {p.num}
                 </span>
-                <h3 className="text-sm font-bold" style={{ color: "#ffffff" }}>
+                <h3 className="text-sm font-bold" style={{ color: "#0A0F1E" }}>
                   {p.title}
                 </h3>
-                <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.5)" }}>
+                <p className="text-xs leading-relaxed" style={{ color: "#6B7280" }}>
                   {p.body}
                 </p>
               </motion.div>
